@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Tech News</title>
+  </head>
+  <body>
+    <h2>Latest Tech News</h2>
+
+    {% for item in news %}
+    <div style="margin: 20px 0; padding: 15px; border: 1px solid #ddd">
+      <h3>{{ item.title }}</h3>
+
+      {% if item.url %}
+      <a href="{{ item.url }}" target="_blank">Read More</a>
+      {% else %}
+      <p>No external link available.</p>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </body>
+</html>

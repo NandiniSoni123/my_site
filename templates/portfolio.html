@@ -1,0 +1,49 @@
+{% include 'header.html' %}
+
+<!-- Portfolio Section Start -->
+<div class="portfolio" id="portfolio">
+  <div class="container">
+    <div class="section-header text-center wow zoomIn" data-wow-delay="0.1s">
+      <p>My Portfolio</p>
+      <h2>My Excellent Portfolio</h2>
+    </div>
+
+    <!-- Filter Buttons -->
+    <div class="text-center mb-4">
+      <button class="btn btn-outline-danger m-1" data-filter="*">All</button>
+      <button class="btn btn-outline-danger m-1" data-filter=".web">
+        Web Design
+      </button>
+      <button class="btn btn-outline-danger m-1" data-filter=".mobile">
+        Mobile Apps
+      </button>
+      <button class="btn btn-outline-danger m-1" data-filter=".game">
+        Game Dev
+      </button>
+    </div>
+
+    <!-- Portfolio Grid -->
+    <div class="row portfolio-container">
+      {% for item in portfolios %}
+      <div class="col-lg-4 col-md-6 portfolio-item {{ item.category|lower }}">
+        <div class="portfolio-wrap">
+          <img
+            src="{{ item.image.url }}"
+            class="img-fluid"
+            alt="{{ item.title }}"
+          />
+          <div class="portfolio-info">
+            <h4>{{ item.title }}</h4>
+            <p>{{ item.category }}</p>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <p class="text-center">No portfolio items available yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+<!-- Portfolio Section End -->
+
+{% include 'footer.html' %}

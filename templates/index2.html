@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>MyApp Data</title>
+  </head>
+  <body>
+    <div class="row">
+      {% for ourdata in data %}
+      <div class="col-md-4 col-sm-6 mx-auto">
+        <div class="box">
+          <div class="detail-box">
+            <h2>{{ourdata.myapp_title}}</h2>
+            <h4 class="">{{ourdata.myapp_desc}}</h4>
+          </div>
+          <div class="img-box">
+            <img src="/media/{{ourdata.myapp_img}}" alt="" />
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </body>
+</html>
+
+{% comment %}
+<h2 style="text-align: center">MyApp Records</h2>
+<table>
+  <tr>
+    <th>Title</th>
+    <th>Image</th>
+    <th>Description</th>
+  </tr>
+  {% for obj in data %}
+  <tr>
+    <td>{{obj.myapp_title}}</td>
+    <td><img src="{{obj.myapp_img}}" alt="Image" /></td>
+    <td>{{obj.myapp_desc}}</td>
+  </tr>
+
+  {% endfor %} {% endcomment %}
+</table>

@@ -1,0 +1,36 @@
+{% include 'header.html' %}
+
+<!-- Experience Section Start -->
+<div class="experience" id="experience">
+  <div class="container">
+    <div class="section-header text-center wow zoomIn" data-wow-delay="0.1s">
+      <p>My Resume</p>
+      <h2>Work Experience</h2>
+    </div>
+
+    <div class="timeline">
+      {% for exp in experiences %}
+      <div class="timeline-item wow fadeInUp" data-wow-delay="0.2s">
+        {% comment %}
+        <div class="timeline-date">
+          <h3>{{ exp.start_year }} - {{ exp.end_year }}</h3>
+        </div>
+        {% endcomment %}
+        <div class="timeline-content">
+          <h4>{{ exp.role }}</h4>
+          <h6>{{ exp.company_name }}</h6>
+          {% if exp.location %}
+          <p><i class="fa fa-map-marker-alt"></i> {{ exp.location }}</p>
+          {% endif %}
+          <p>{{ exp.description }}</p>
+        </div>
+      </div>
+      {% empty %}
+      <p class="text-center">No experiences added yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+<!-- Experience Section End -->
+
+{% include 'footer.html' %}

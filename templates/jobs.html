@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Remote Jobs</title>
+    <style>
+        body { font-family: Arial; padding: 20px; background: #f5f5f5; }
+        .job-card {
+            background: white; 
+            padding: 15px; 
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        .job-card h3 { margin: 0; }
+        .job-card a { text-decoration: none; color: blue; }
+    </style>
+</head>
+<body>
+
+<h1>Remote Jobs (SEO / Marketing)</h1>
+
+{% if jobs %}
+    {% for job in jobs %}
+        <div class="job-card">
+            <h3>{{ job.jobTitle }}</h3>
+            <p><strong>Company:</strong> {{ job.companyName }}</p>
+            <p><strong>Location:</strong> {{ job.jobGeo }}</p>
+            <p><strong>Category:</strong> {{ job.jobIndustry }}</p>
+
+            <p>
+                <strong>Description:</strong><br>
+                {{ job.jobDescription|safe|truncatechars:250 }}
+            </p>
+
+            <a href="{{ job.url }}" target="_blank">View Job →</a>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>No jobs found or API error.</p>
+{% endif %}
+
+</body>
+</html>

@@ -1,0 +1,57 @@
+{% include 'header.html' %}
+
+<!-- Service Start -->
+
+<section id="services" class="services-mf pt-5 route">
+  <div class="container">
+    <div class="row">
+      <div class="col-sm-12">
+        <div class="title-box text-center">
+          <h1 class="title-a"><b>Awesome Quality Services</b></h1>
+          <p class="subtitle-a"><b>What I can do for you</b></p>
+          <div class="line-mf"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      {% for service in services %}
+      <div class="col-md-6 col-lg-4 mb-4">
+        <div class="service-box shadow-lg p-4 text-center rounded">
+          {% if service.icon %}
+          <div class="service-ico mb-3">
+            <img
+              src="{{ service.icon.url }}"
+              alt="{{ service.title }}"
+              width="80"
+              height="80"
+              class="rounded"
+            />
+          </div>
+          {% endif %}
+          <h4 class="s-title text-uppercase fw-bold">{{ service.title }}</h4>
+          <h6 class="text-muted mb-2">{{ service.category }}</h6>
+          <p class="s-description text-justify small mb-2">
+            {{ service.short_description }}
+          </p>
+          <p class="text-secondary mb-3">
+            <strong>Technologies:</strong> {{ service.technologies }}
+          </p>
+          {% comment %}
+          <a
+            href="{% url 'service_detail' service.id %}"
+            class="btn btn-outline-danger btn-sm mt-2"
+            >Read More</a
+          >
+          {% endcomment %}
+        </div>
+      </div>
+      {% empty %}
+      <p class="text-center text-muted">No services available at the moment.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<!-- End Services Section -->
+
+{% include 'footer.html' %}
